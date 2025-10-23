@@ -57,13 +57,13 @@ class Cache:
         x_dir = self.get_extracted_path(entry, fix_missing=fix_missing)
         local_x_path = []
         for p in entry.in_paths:
-            if '*' in p: # glob
+            if '*' in p:
+                local_x_path.append(x_dir / p)
+            else: # glob
                 paths = list(x_dir.glob(p))
                 if not paths:
                     raise Exception(f"{entry} with in path {p} did not find a match")
                 local_x_path.extend(paths)
-            else:
-                local_x_path.append(x_dir / p)
         return local_x_path
 
     def get_extracted_path(self, entry: Entry, fix_missing=True):
