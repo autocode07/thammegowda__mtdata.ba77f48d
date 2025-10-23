@@ -103,8 +103,6 @@ class Dataset:
     def read_parallel(cls, file1: Path, file2: Path):
         with IO.reader(file1) as r1, IO.reader(file2) as r2:
             for seg1, seg2 in zip_longest(r1, r2):
-                if seg1 is None or seg2 is None:
-                    raise Exception(f'{file1} {file2} have unequal num of lines. Thats an error')
                 yield seg1.strip(), seg2.strip()
 
     def add_test_entries(self, entries):
